@@ -1,0 +1,35 @@
+name: Build Arc Container image
+on:
+  push:
+    branches:
+      - feature/web-i18n-ru-en-zh
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push image for Arc x86-64
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/maximsn/subconv-next:arc
+          build-args: |
+            VERSION=arc-i18n
+            SOURCE_REPOSITORY=https://github.com/MaximSN/subconv-next
