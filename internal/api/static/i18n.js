@@ -161,7 +161,10 @@
         renderedText.set(node, next);
       }
     });
-    root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el => {
+    const attributeElements = [];
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches("[placeholder],[title],[aria-label]")) attributeElements.push(root);
+    root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el => attributeElements.push(el));
+    attributeElements.forEach(el => {
       let saved = originalAttrs.get(el);
       let rendered = renderedAttrs.get(el);
       if (!saved) { saved = {}; originalAttrs.set(el, saved); }
