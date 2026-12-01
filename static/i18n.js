@@ -121,14 +121,19 @@
     }
     return value;
   };
+  const originalText = new WeakMap();
+  const renderedText = new WeakMap();
   const translateTree = root => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
       if (!node.parentElement?.closest("script,style,textarea,pre,code,option")) {
-        const next = translate(node.nodeValue);
-        if (next !== node.nodeValue) node.nodeValue = next;
+        const current = node.nodeValue;
+        if (!originalText.has(node) || renderedText.get(node) !== current) originalText.set(node, current);
+        const next = translate(originalText.get(node));
+        if (next !== current) node.nodeValue = next;
+        renderedText.set(node, next);
       }
     });
     root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el => {
