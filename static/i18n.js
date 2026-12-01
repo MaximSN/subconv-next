@@ -158,8 +158,10 @@
     const observer = new MutationObserver(records => records.forEach(record => {
       record.addedNodes.forEach(node => {
         if (node.nodeType === Node.TEXT_NODE) {
+          originalText.set(node, node.nodeValue);
           const value = translate(node.nodeValue);
           if (value !== node.nodeValue) node.nodeValue = value;
+          renderedText.set(node, value);
         } else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node);
       });
     }));
