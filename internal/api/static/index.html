@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -34,6 +34,7 @@
         </nav>
 
         <div class="header-actions">
+          <label class="language-control" for="language-switch"><span>Язык</span><select id="language-switch" aria-label="Язык интерфейса"><option value="ru">RU</option><option value="en">EN</option><option value="zh">中文</option></select></label>
           <span id="backend-badge" class="status-badge online">
             <span class="dot"></span>
             服务在线
@@ -912,6 +913,7 @@ time.*</textarea>
     </main>
 
     <script src="/app.js" defer></script>
+    <script src="/i18n.js" defer></script>
     <input id="config-import-input" type="file" accept="application/json,.json" hidden />
   </body>
 </html>
