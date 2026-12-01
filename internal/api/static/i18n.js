@@ -161,6 +161,16 @@
     picker.addEventListener("change", () => apply(picker.value));
     translateTree(document.body);
     const observer = new MutationObserver(records => records.forEach(record => {
+      if (record.type === "characterData") {
+        const node = record.target;
+        if (node.parentElement?.closest("script,style,textarea,pre,code,input")) return;
+        if (renderedText.get(node) !== node.nodeValue) {
+          originalText.set(node, node.nodeValue);
+          const value = translate(node.nodeValue);
+          if (value !== node.nodeValue) node.nodeValue = value;
+          renderedText.set(node, value);
+        }
+      }
       record.addedNodes.forEach(node => {
         if (node.nodeType === Node.TEXT_NODE) {
           originalText.set(node, node.nodeValue);
