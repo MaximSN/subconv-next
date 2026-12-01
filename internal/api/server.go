@@ -134,6 +134,7 @@ func (s *Server) Handler() http.Handler {
 	})
 	mux.HandleFunc("/style.css", serveEmbeddedAsset("style.css", "text/css; charset=utf-8"))
 	mux.HandleFunc("/app.js", serveEmbeddedAsset("app.js", "application/javascript; charset=utf-8"))
+	mux.HandleFunc("/i18n.js", serveEmbeddedAsset("i18n.js", "application/javascript; charset=utf-8"))
 	mux.HandleFunc("/login.css", serveEmbeddedAsset("login.css", "text/css; charset=utf-8"))
 	mux.HandleFunc("/login.js", serveEmbeddedAsset("login.js", "application/javascript; charset=utf-8"))
 	mux.HandleFunc("/login", s.handleLoginPage)
