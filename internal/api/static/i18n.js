@@ -183,6 +183,8 @@
     if (picker) picker.value = language;
     document.title = translate("SubConv Next 订阅转换");
     translateTree(document.body);
+    const languageLabel = document.querySelector(".language-control span");
+    if (languageLabel) languageLabel.textContent = language === "ru" ? "Язык" : language === "en" ? "Language" : "语言";
   };
   document.addEventListener("DOMContentLoaded", () => {
     const picker = document.getElementById("language-switch");
