@@ -198,6 +198,18 @@
           if (value !== node.nodeValue) node.nodeValue = value;
           renderedText.set(node, value);
         }
+      } else if (record.type === "attributes") {
+        const el = record.target, attr = record.attributeName;
+        let saved = originalAttrs.get(el), rendered = renderedAttrs.get(el);
+        if (!saved) { saved = {}; originalAttrs.set(el, saved); }
+        if (!rendered) { rendered = {}; renderedAttrs.set(el, rendered); }
+        const current = el.getAttribute(attr);
+        if (current && rendered[attr] !== current) saved[attr] = current;
+        if (saved[attr]) {
+          const value = translate(saved[attr]);
+          if (value !== current) el.setAttribute(attr, value);
+          rendered[attr] = value;
+        }
       }
       record.addedNodes.forEach(node => {
         if (node.nodeType === Node.TEXT_NODE) {
