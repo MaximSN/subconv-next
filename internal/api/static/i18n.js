@@ -120,6 +120,7 @@
     [/^已整理 (\d+) 条规则(.*)$/, (n, detail) => ({ru:`Упорядочено правил: ${n}${detail}`,en:`Organized rules: ${n}${detail}`})],
     [/^确定删除 “(.+)” 吗？$/, name => ({ru:`Точно удалить «${name}»?`,en:`Are you sure you want to delete “${name}”?`})],
     [/^另有 (\d+) 个节点\.\.\.$/, n => ({ru:`И ещё узлов: ${n}…`,en:`And ${n} more nodes…`})],
+    [/^节点 (.+)$/, id => ({ru:`Узел ${id}`,en:`Node ${id}`})],
     [/^刷新完成，已渲染 (\d+) 个节点。$/, n => ({ru:`Обновление завершено. Обработано узлов: ${n}.`,en:`Refresh complete. Rendered ${n} nodes.`})],
     [/^当前命中 (\d+) \/ (\d+) 个节点。$/, (a,b) => ({ru:`Подходит узлов: ${a} из ${b}.`,en:`Matching nodes: ${a} / ${b}.`})],
     [/^订阅源 (\d+)$/, n => ({ru:`Источник подписки ${n}`,en:`Subscription source ${n}`})],
